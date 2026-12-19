@@ -16,3 +16,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Where the app keeps its data when you run it from this folder
+data/
