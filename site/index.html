@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockpick: find the holes in your site before someone else does</title>
+  <meta name="description" content="Lockpick checks websites you own from the outside: HTTPS, security headers, exposed files, cookies, open databases and spoofable email. Every finding comes with a plain-words fix. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Lockpick" class="logo" width="137" height="28">
+    <nav><a href="app/">Try the demo</a><a href="#install">Install</a><a href="https://github.com/amancollective/lockpick">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Find the holes in your site before someone else does.</h1>
+      <p>Lockpick looks at websites you own the way an attacker would look first: from the outside. It finds weak HTTPS, missing security headers, files that shouldn't be public, open databases and email anyone can fake, and tells you how to fix each one in plain words. Then it checks again every week.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/lockpick#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="A Lockpick scan of an example site: grade D, an exposed .env file, a clickjacking risk and a missing DMARC record, each with how to fix it." width="1200" height="760">
+    </section>
+    <section>
+      <h2>What it checks</h2>
+      <ul>
+        <li><b>HTTPS.</b> The certificate, when it runs out, old TLS versions, the redirect from plain HTTP and HSTS.</li>
+        <li><b>Security headers and cookies.</b> Clickjacking protection, Content Security Policy, CORS that lets other sites read signed-in pages, and cookies missing Secure or HttpOnly.</li>
+        <li><b>Files that shouldn't be public.</b> Git folders, .env files, database dumps, config backups and debug logs, confirmed by what's inside, not just by the address answering.</li>
+        <li><b>Open doors.</b> Databases, Docker and remote-desktop ports open to the internet, and phpMyAdmin left public.</li>
+        <li><b>Your domain.</b> SPF and DMARC, so nobody can easily send email as you, and DNS records pointing at services someone else could claim.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Only your own sites</h2>
+      <p>Lockpick won't scan a site until you prove it's yours with a DNS record or a small file, and it checks again before every scan. It only looks: it reads pages and opens connections, and never tries passwords, sends forms or runs attacks. It's a quick health check, not a full penetration test.</p>
+    </section>
+    <section id="install">
+      <h2>Install it</h2>
+      <p>Lockpick is a small Node app with no dependencies. Run it on Render, with Docker, or on a server you already have. The <a href="https://github.com/amancollective/lockpick#install-it">README</a> walks through each step.</p>
+    </section>
+    <section>
+      <h2>Want help?</h2>
+      <p>Lockpick is made by Aman Dudeja. To get it set up for your sites, or a full security review and SOC 2 readiness for your company, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Lockpick is open source under the GNU AGPL.</footer>
+</body>
+</html>

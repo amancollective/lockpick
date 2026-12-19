@@ -1,0 +1,37 @@
+name: Something's broken
+description: Lockpick isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Adding and verifying a site
+        - HTTPS and certificates
+        - Security headers
+        - Exposed files
+        - Email records (SPF, DMARC)
+        - Open ports
+        - Grades and findings
+        - Schedule and alerts
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which check gave a wrong result and why you think it's wrong. Leave out anything secret, like the contents of an exposed file. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 on Render, Docker on a VPS

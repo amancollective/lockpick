@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lockpick</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <img src="../logo.svg" alt="Lockpick" class="logo" width="137" height="28">
+      <p id="login-lead" class="quiet">Sign in to see your sites.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <p id="demo-note" class="demo-note" hidden>This is a demo with a made-up scan. Nothing here touches a real site.</p>
+    <header class="top">
+      <a id="home-link" href="#" aria-label="All sites"><img src="../logo.svg" alt="Lockpick" class="logo" width="137" height="28"></a>
+      <div class="right"><button id="logout" class="btn small" type="button" hidden>Sign out</button></div>
+    </header>
+    <main class="main">
+      <section id="home" hidden>
+        <div class="row-head">
+          <div><h1>Your sites</h1><p class="quiet">Lockpick checks each one from the outside, the way an attacker would look at it first.</p></div>
+          <button id="add-site" class="btn primary" type="button">Add a site</button>
+        </div>
+        <form id="site-form" class="card" hidden novalidate>
+          <h2>Add a site</h2>
+          <div class="grid2">
+            <label>Address <span class="hint">A site you own. You'll prove it in the next step.</span><input name="url" placeholder="example.com" autocomplete="off" required></label>
+            <label>Check it <span class="hint">Lockpick scans on this schedule.</span><select name="schedule"><option value="weekly">Every week</option><option value="daily">Every day</option><option value="off">Only when I ask</option></select></label>
+          </div>
+          <p id="sf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Add</button><button id="sf-cancel" class="btn" type="button">Cancel</button></div>
+        </form>
+        <div id="sites" class="sites"></div>
+        <div id="empty" class="card empty" hidden><h2>No sites yet</h2><p class="quiet">Add your first site to see how it looks from the outside.</p></div>
+      </section>
+
+      <section id="detail" hidden>
+        <div><button id="back" class="btn small" type="button">← All sites</button></div>
+        <div class="row-head">
+          <div class="summary">
+            <div id="d-grade" class="grade big">–</div>
+            <div><h1 id="d-url"></h1><p class="quiet" id="d-when"></p><div class="counts" id="d-counts"></div></div>
+          </div>
+          <div class="actions">
+            <button id="scan-now" class="btn primary" type="button">Scan now</button>
+            <a id="report" class="btn" href="#" download>Download report</a>
+          </div>
+        </div>
+
+        <div id="running" class="card" hidden>
+          <p><b>Scanning…</b> <span id="run-step" class="quiet"></span></p>
+          <div class="progress"><div id="run-bar"></div></div>
+        </div>
+
+        <div id="verify" class="card verify" hidden>
+          <h2>Prove this site is yours</h2>
+          <p class="quiet">Lockpick only scans sites whose owner has added one of these. It checks again before every scan, so if you remove it, the scans stop.</p>
+          <h3>Either add a DNS record</h3>
+          <div class="record"><span>Type</span><code>TXT</code><span></span></div>
+          <div class="record"><span>Name</span><code id="v-name"></code><button class="btn small" type="button" data-copy="v-name">Copy</button></div>
+          <div class="record"><span>Value</span><code id="v-value"></code><button class="btn small" type="button" data-copy="v-value">Copy</button></div>
+          <h3>Or upload a file</h3>
+          <p class="quiet">Make a text file that contains only <code id="v-token"></code> and put it at <code id="v-file"></code>.</p>
+          <p id="v-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button id="verify-now" class="btn primary" type="button">Check now</button></div>
+        </div>
+
+        <p id="d-failed" class="error" role="alert" hidden></p>
+        <div id="findings" class="sites"></div>
+        <div id="all-clear" class="card empty" hidden><h2>Nothing to fix</h2><p class="quiet">Every check passed. Lockpick will keep looking on its schedule.</p></div>
+
+        <div class="card" id="passed-box" hidden>
+          <details><summary id="passed-title">Checks passed</summary><ul class="passed" id="passed"></ul></details>
+        </div>
+
+        <div class="card">
+          <div class="row-head"><h2>Schedule and history</h2>
+            <label class="check">Check it <select id="d-schedule"><option value="weekly">every week</option><option value="daily">every day</option><option value="off">only when I ask</option></select></label>
+          </div>
+          <p class="mute" id="d-next"></p>
+          <table class="history"><thead><tr><th>When</th><th>Grade</th><th>High</th><th>Medium</th><th>Low</th></tr></thead><tbody id="history"></tbody></table>
+          <div class="actions mt"><button id="delete-site" class="btn small danger" type="button">Remove this site</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="../app/app.js"></script>
+</body>
+</html>
